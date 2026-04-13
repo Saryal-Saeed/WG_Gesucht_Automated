@@ -1,0 +1,29 @@
+# Web framework
+fastapi
+uvicorn[standard]
+
+# Database
+sqlalchemy
+aiosqlite
+
+# Scraping
+playwright
+beautifulsoup4
+lxml
+
+# AI providers
+anthropic
+openai
+google-generativeai
+
+# Scheduling
+apscheduler
+
+# Environment
+python-dotenv
+
+# HTTP client
+httpx
+
+# Utilities
+pydantic

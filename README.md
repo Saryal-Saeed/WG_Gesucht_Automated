@@ -13,7 +13,7 @@ Discovers new listings, scores them against your preferences, generates personal
 - **Personalised Messages** — Generates warm, human-sounding applications (not templates)
 - **Auto-Send** — Automatically sends messages for high-scoring listings
 - **Dashboard UI** — Clean dark-mode interface to manage everything
-- **Switchable LLMs** — Supports Anthropic Claude and OpenAI GPT models
+- **Switchable LLMs** — Supports Google Gemini, Anthropic Claude, and OpenAI GPT models
 - **Anti-Detection** — Random delays, realistic user-agent, persistent browser profile
 - **CAPTCHA Handling** — Manual or automated via 2captcha API
 - **Dry Run Mode** — Test the full pipeline without sending messages
@@ -23,7 +23,7 @@ Discovers new listings, scores them against your preferences, generates personal
 ## 📋 Prerequisites
 
 - **Python 3.11+** — [Download](https://www.python.org/downloads/)
-- **API Key** — Anthropic (recommended) or OpenAI
+- **API Key** — Google Gemini, Anthropic Claude, or OpenAI
 - **WG-Gesucht Account** — Active account with login credentials
 
 ---
@@ -78,9 +78,9 @@ WG_PASSWORD=your_password
 ANTHROPIC_API_KEY=sk-ant-xxxxx
 
 # Optional
-LLM_PROVIDER=anthropic
-ANTHROPIC_MODEL=claude-sonnet-4-5
-SCORING_MODEL=claude-haiku-4-5
+LLM_PROVIDER=gemini
+GEMINI_MODEL=gemini-3.0-flash
+SCORING_MODEL=gemini-2.0-flash
 DRY_RUN=true              # Set to false when ready to send for real
 ```
 
@@ -151,9 +151,9 @@ The tool uses a **3-step AI chain** for each listing:
 
 | Step | Purpose | Model | Cost |
 |------|---------|-------|------|
-| 1. **Scorer** | Rate listing match 0–100 | Haiku / GPT-4o Mini | Low |
-| 2. **Analyser** | Extract tone, hooks, values | Sonnet / GPT-4o | Medium |
-| 3. **Generator** | Write personalised message | Sonnet / GPT-4o | Medium |
+| 1. **Scorer** | Rate listing match 0–100 | Gemini Flash / Haiku / GPT-4o Mini | Low |
+| 2. **Analyser** | Extract tone, hooks, values | Gemini Flash / Sonnet / GPT-4o | Medium |
+| 3. **Generator** | Write personalised message | Gemini Flash / Sonnet / GPT-4o | Medium |
 
 ---
 
@@ -163,8 +163,9 @@ All settings can be changed via the Dashboard UI (Settings tab) or `.env` file:
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| `LLM_PROVIDER` | `anthropic` | `anthropic` or `openai` |
-| `ANTHROPIC_MODEL` | `claude-sonnet-4-5` | Main model for analysis + generation |
+| `LLM_PROVIDER` | `anthropic` | `gemini`, `anthropic`, or `openai` |
+| `GEMINI_MODEL` | `gemini-3.0-flash` | Main model for analysis + generation (if using Gemini) |
+| `ANTHROPIC_MODEL` | `claude-sonnet-4-5` | Main model for analysis + generation (if using Anthropic) |
 | `SCORING_MODEL` | `claude-haiku-4-5` | Fast model for scoring |
 | `DRY_RUN` | `true` | Print messages instead of sending |
 | `auto_send_above` | `85` | Auto-send threshold score |
